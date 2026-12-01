@@ -1,5 +1,7 @@
 /* ============================================
-   THE CANADIAN JETSETTER — LINKS PAGE
+   THE CANADIAN JETSETTER: LINKS PAGE
+   Layout, colours and sizes follow the approved redesign
+   (Direction A). Mobile rules are in the @media blocks at the end.
    ============================================ */
 
 *, *::before, *::after {
@@ -8,812 +10,758 @@
   padding: 0;
 }
 
-h1, h2, h3 {
-  font-family: 'Playfair Display', Georgia, serif;
-}
-
 :root {
-  --red:          #8B0000;
-  --red-light:    #a80000;
-  --red-glow:     rgba(139, 0, 0, 0.35);
-  --black:        #1a0000;
-  --card-bg:      #240000;
-  --border:       #3d0000;
-  --white:        #ffffff;
-  --cream:        #F6F2E7;
-  --cream-border: #ddd8ca;
-  --cream-text:   #1a0000;
-  --cream-muted:  #6b4a4a;
-  --font:         'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --page-bg:     #3B0A08;
+  --red:         #761915;
+  --cream:       #F6F2E7;
+  --tile:        #FFFCF5;
+  --tile-hover:  #F8F1E4;   /* hover / pressed background for cream tiles (from the Points & miles rows) */
+  --tile-border: #E4D9C6;
+  --tile-rule:   #EDE4D4;
+  --ink:         #1C0B09;
+  --muted:       #6E5A54;
+  --soft:        #D9CFBF;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
 
-  /* Link buttons */
-  --btn-filled-bg:     #761915;
-  --btn-filled-hover:  #8B0000;
-  --btn-outline-border: #761915;
+  /* Type scale (desktop); the mobile block below raises these */
+  --f8: 8px;  --f9: 9px;  --f10: 10px; --f11: 11px; --f12: 12px;
+  --f13: 13px; --f14: 14px; --f15: 15px; --f17: 17px; --f18: 18px;
+  --f24: 24px; --f26: 26px; --f30: 30px;
+
+  /* Tiles and boxes: one padding, radius and gap for every section */
+  --tile-pad-x: 16px;
+  --tile-pad-y: 14px;
+  --tile-radius: 16px;
+  --tile-gap: 12px;
+
+  /* Tile content sizes (separate from the --f scale so chips, buttons and footer stay as they are) */
+  --tile-title: 22px;
+  --tile-sub: 16px;
+  --tile-cta: 13px;
+  --tile-icon: 56px;
+  --card-name: 22px;
+  --deal-title: 22px;
+  --handbook-title: 34px;
+  --handbook-desc: 18px;
+  --handbook-price: 26px;
 }
 
 html { scroll-behavior: smooth; }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Jump-chip targets: leave room above the section title after a jump.
+   This page has no sticky navbar (links.html has no site header), so the height is 0;
+   if a sticky bar is ever added, set --sticky-nav-height to its height. */
+:root { --sticky-nav-height: 0px; }
+
+#cards, #deals, #points, #guides, #tcj, #shop {
+  scroll-margin-top: calc(var(--sticky-nav-height) + 16px);
+}
+
 body {
-  background: #000000;
-  color: var(--white);
-  font-family: var(--font);
-  line-height: 1.6;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── UTILITY ───────────────────────────────── */
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px;
+img { max-width: 100%; }
+
+a:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
 }
 
-/* ── TOP NAV ───────────────────────────────── */
-.top-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(10, 0, 0, 0.97);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.top-nav .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 57px;
-  position: relative;
-  padding-left: 8px;
-}
-
-.nav-logo {
-  flex: 1;
-  padding-left: 0;
-}
-
-.nav-logo img {
-  height: 44px;
-  width: auto;
-  max-width: 100%;
-  display: block;
-  padding: 5px 0;
-}
-
-/* Hamburger button */
-.nav-hamburger {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: flex-end;
-}
-
-.nav-hamburger span {
-  display: block;
-  height: 2px;
-  background: var(--cream);
-  border-radius: 2px;
-  transition: width 0.2s, transform 0.25s, opacity 0.2s;
-}
-
-.nav-hamburger span:nth-child(1) { width: 22px; }
-.nav-hamburger span:nth-child(2) { width: 16px; }
-.nav-hamburger span:nth-child(3) { width: 22px; }
-
-.nav-hamburger:hover span { background: var(--white); }
-
-.nav-hamburger.is-open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-  width: 22px;
-}
-.nav-hamburger.is-open span:nth-child(2) {
-  opacity: 0;
-  width: 0;
-}
-.nav-hamburger.is-open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-  width: 22px;
-}
-
-/* Dropdown menu */
-.nav-dropdown {
-  position: absolute;
-  top: calc(100% + 1px);
-  right: 0;
-  background: #1a0000;
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--red);
-  border-radius: 0 0 6px 6px;
-  min-width: 220px;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
-  display: none;
-}
-
-.nav-dropdown.is-open { display: block; }
-
-.nav-dropdown ul {
-  list-style: none;
-  padding: 6px 0;
-}
-
-.nav-dropdown ul li a {
-  display: block;
-  padding: 11px 20px;
-  color: var(--cream);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: background 0.15s, color 0.15s, padding-left 0.15s;
-}
-
-.nav-dropdown ul li a:hover {
-  background: rgba(139, 0, 0, 0.35);
-  color: var(--white);
-  padding-left: 26px;
-}
-
-/* ── DESKTOP NAV LINKS ─────────────────────── */
-.nav-links {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  z-index: 10;
-}
-
-.nav-item--dropdown { position: relative; }
-
-.nav-link {
-  color: var(--cream);
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  position: relative;
-  transition: color 0.2s;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--red);
-  transform: scaleX(0);
-  transition: transform 0.2s;
-}
-
-.nav-link:hover { color: var(--white); }
-.nav-link:hover::after { transform: scaleX(1); }
-
-.nav-link--btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  font-family: inherit;
-}
-
-.nav-chevron {
-  font-size: 0.6rem;
-  transition: transform 0.2s;
-}
-
-.nav-link--btn[aria-expanded="true"] .nav-chevron {
-  transform: rotate(180deg);
-}
-
-.nav-submenu {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: #0a0000;
-  min-width: 180px;
-  border-top: 2px solid var(--red);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
-  display: none;
-  z-index: 110;
-}
-
-.nav-submenu.is-open { display: block; }
-
-.nav-submenu a {
-  display: block;
-  padding: 11px 20px;
-  color: var(--cream);
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  transition: background 0.15s, color 0.15s, padding-left 0.15s;
-}
-
-.nav-submenu a:hover {
-  background: rgba(139, 0, 0, 0.35);
-  color: var(--white);
-  padding-left: 26px;
-}
-
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-}
-
-@media (min-width: 769px) {
-  .nav-hamburger { display: none; }
-}
-
-/* ── SUBSCRIBE BAR (top of page) ──────────── */
+/* ── SUBSCRIBE HEADER ──────────────────────── */
 .subscribe-bar {
   background: #000000;
-  width: 100%;
-  padding: 28px 20px;
+  border-bottom: 1px solid var(--red);
+  padding: 20px 16px 18px;
 }
 
-.subscribe-bar .embed-block {
-  margin-top: 0 !important;  /* the bar's padding does the spacing (overrides the 12px mobile margin) */
-}
-
-/* ── PAGE GRADIENT (below the subscribe bar) ─
-   main fills at least the viewport; the gradient wrapper takes the rest, so the red starts right
-   under the bar and the black end meets the footer on short and long pages alike. */
-main {
+.subscribe-inner {
+  max-width: 760px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-}
-
-.links-gradient {
-  flex: 1 0 auto;
-  background-color: #000000;
-  background-image: linear-gradient(180deg, #761915 0%, #000000 100%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-
-/* ── SOCIAL ICONS BAR ──────────────────────── */
-.social-bar {
-  padding: 40px 24px 48px;
+  align-items: center;
+  gap: 12px;
   text-align: center;
 }
 
-/* ── SOCIAL ICONS ──────────────────────────── */
-.social-icons {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  max-width: 500px; /* match .link-btn width so the end icons line up with the buttons */
-  margin: 0 auto;
-}
-
-.social-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #6C0000;
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  text-decoration: none;
-  transition: background 0.2s ease;
-  flex-shrink: 0;
-  color: #F6F2E7;
-}
-
-.social-icon--instagram:hover { background: #E1306C; }
-.social-icon--youtube:hover   { background: #FF0000; }
-.social-icon--tiktok:hover    { background: #69C9D0; }
-.social-icon--facebook:hover  { background: #1877F2; }
-.social-icon--spotify:hover   { background: #1DB954; }
-.social-icon--applepodcasts:hover { background: #9933CC; }
-
-/* 6 icons (440px) don't fit one row on small phones — wrap into 2 rows of 3 */
-@media (max-width: 520px) {
-  .social-icons {
-    flex-wrap: wrap;
-    max-width: 212px; /* 3 × 60px + 2 × 16px gap */
-    margin: 0 auto;
-  }
-}
-
-/* ── LINKS SECTION ─────────────────────────── */
-.links-section {
-  padding: 32px 24px 80px;
-}
-
-.links-container {
-  max-width: 600px;
-  margin: 0 auto;
-  padding-top: 0 !important;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
-
-.links-container h2 {
-  font-size: clamp(1.5rem, 4vw, 2rem);
+.subscribe-title {
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
   color: var(--cream);
-  text-align: center;
-  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
-/* ── FEATURED CARDS (rows) ───────────────────
-   Copied from all-cards.css's mobile card rows (@media (max-width: 768px), 380px and 340px blocks:
-   .card-grid, .card-tile, .card-tile img, .card-box, .card-name and their hover/focus/active rules),
-   renamed to .featured-card-* so nothing clashes. Used at every width; on desktop the list is capped at 500px.
-   all-cards.css variables written out: --charcoal #2b2a2c, --cranberry #9E3440, --panel-bg #ffffff.
-   Left out: the cranberry chevron (.card-box::after) at the right end of each row. */
-.featured-cards-list {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 20px;
+.subscribe-embed,
+.subscribe-embed iframe {
+  display: block;
   width: 100%;
-  max-width: 500px;
+  max-width: 480px;
+}
+
+/* ── JUMP CHIPS ────────────────────────────── */
+.chips-nav {
+  background: var(--page-bg);
+  border-bottom: 1px solid #5A1A16;
+}
+
+.chips {
+  max-width: 760px;
   margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
 }
 
-.featured-card-row {
-  --overlap: 18px;  /* how far the card covers the box's left edge */
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  width: 100%;
-  min-height: 44px;
-  color: #2b2a2c;
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid #A8706B;
+  color: var(--cream);
+  font-size: var(--f13);
+  font-weight: 600;
   text-decoration: none;
-  border-radius: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Card art: 40% of the row, above the box, shadow falling right and down onto it */
-.featured-card-img {
-  position: relative;
-  z-index: 2;
-  display: block;
-  flex: 0 0 40%;
-  width: 40%;
-  height: auto;
-  aspect-ratio: 828 / 521;
-  object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 6px 8px 16px -4px rgba(0, 0, 0, 0.55);
+/* Cream fill: on hover (mouse only), keyboard focus and while pressed. Never on plain :focus,
+   so a clicked chip goes back to its outline as soon as the mouse leaves. */
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--red);
+  }
 }
 
-/* White box tucked behind the card's right edge */
-.featured-card-box {
-  position: relative;
-  z-index: 1;
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  height: 64px;
-  margin: 0 0 0 calc(-1 * var(--overlap));
-  padding: 0 10px 0 calc(var(--overlap) + 8px);
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
-  text-align: center;
-  transition: background-color 0.15s ease;
+.chip:focus-visible,
+.chip:active {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--red);
 }
 
-.featured-card-name {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #2b2a2c;
-  transition: color 0.2s ease;
-}
+.chip:active { transform: scale(0.96); }
 
-/* Tap, hover and focus: a cream box; cranberry name on tap; no lift */
-.featured-card-row:hover .featured-card-box,
-.featured-card-row:focus-visible .featured-card-box,
-.featured-card-row:active .featured-card-box {
-  background: #F6F2E7;
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
-}
-
-.featured-card-row:active .featured-card-name { color: #9E3440; }
-
-.featured-card-row:focus-visible {
-  outline: 3px solid #F6F2E7;
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .featured-card-box, .featured-card-name { transition: none; }
-}
-
-/* Narrower phones (up to 380px) */
-@media (max-width: 380px) {
-  .featured-card-row { --overlap: 15px; }
-  .featured-card-box { height: 56px; padding: 0 8px 0 calc(var(--overlap) + 8px); }
-  .featured-card-name { font-size: 0.8125rem; }
-}
-
-/* Narrowest phones (up to 340px) */
-@media (max-width: 340px) {
-  .featured-card-img { flex-basis: 35%; width: 35%; }
-  .featured-card-box { padding-right: 6px; }
-}
-
-/* ── BEEHIIV EMBED BLOCK ───────────────────── */
-.embed-block {
+/* ── MAIN ──────────────────────────────────── */
+.links-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 20px 56px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+  gap: 36px;
 }
 
-.embed-label {
-  font-family: var(--font);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--cream);
+.links-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-title {
   text-align: center;
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: var(--f26);
+  font-weight: 600;
 }
 
-.embed-block center,
-.embed-block iframe {
+/* Shared tile pieces */
+.tile-title {
+  font-family: var(--serif);
+  font-size: var(--tile-title);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tile-cta {
+  font-size: var(--tile-cta);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--red);
+}
+
+.tile-sub {
+  font-size: var(--tile-sub);
+  color: var(--muted);
+}
+
+/* Even line lengths when tile text wraps (no single word left on its own line) */
+.tile-title,
+.tile-sub,
+.card-name,
+.handbook-desc { text-wrap: balance; }
+
+.tile-sub--hot {
+  font-weight: 600;
+  color: var(--red);
+}
+
+.grid {
+  display: grid;
+  gap: var(--tile-gap);
+}
+
+/* Every grid is two columns inside the same 720px content width */
+.grid--deals,
+.grid--cards,
+.grid--guides,
+.grid--tcj { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ── HOVER AND PRESS FEEDBACK ──────────────────
+   Tiles, rows and buttons: lift on hover (mouse only), quick press on tap/click. */
+.card-tile,
+.deal,
+.list-row,
+.guide,
+.row-tile,
+.view-more,
+.handbook,
+.booking-link-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, filter 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .card-tile:hover,
+  .deal:hover,
+  .list-row:hover,
+  .guide:hover,
+  .row-tile:hover,
+  .view-more:hover,
+  .handbook:hover,
+  .booking-link-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Hover background for tiles without a hover photo (From TCJ tiles have the photo instead) */
+  .list-row:hover {
+    position: relative;  /* draw its shadow over the next row */
+    z-index: 1;
+    background: var(--tile-hover);
+  }
+  .card-tile:hover,
+  .deal:hover,
+  .guide:hover,
+  .handbook:hover,
+  .row-tile:not(.row-tile--img):hover,
+  .booking-link-btn:hover { background: var(--tile-hover); }
+
+  .view-more:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--red);
+  }
+  .handbook:hover .handbook-btn { filter: brightness(0.85); }
+}
+
+.card-tile:active,
+.deal:active,
+.list-row:active,
+.guide:active,
+.row-tile:active,
+.view-more:active,
+.handbook:active,
+.booking-link-btn:active {
+  transform: scale(0.98);
+}
+
+/* Same background while pressed, so phones get it too (no :focus rule, so nothing sticks after a click) */
+.card-tile:active,
+.deal:active,
+.list-row:active,
+.guide:active,
+.handbook:active,
+.row-tile:not(.row-tile--img):active,
+.booking-link-btn:active { background: var(--tile-hover); }
+
+/* The whole handbook block is the link: its Buy now pill darkens with it */
+.handbook:active .handbook-btn { filter: brightness(0.85); }
+
+/* No prefers-reduced-motion override here on purpose: the 2px lift and 0.98 press are small
+   feedback cues, and turning them off made the page feel unresponsive on Macs with Reduce Motion on.
+   Reduced motion still turns off smooth scrolling (see the html rule at the top). */
+
+/* ── ICON BUBBLES (existing icons, dark circle with a light border) ── */
+.link-icon {
+  flex: 0 0 var(--tile-icon);
+  width: var(--tile-icon);
+  height: var(--tile-icon);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  object-fit: contain;
+  display: block;
+  overflow: hidden;           /* clip the SVG's square background and drawing to the circle */
+  clip-path: circle(50%);     /* belt and braces for Safari, which can ignore border-radius on <svg> */
+}
+
+/* ── HOT RIGHT NOW (deal tiles) ────────────── */
+.deal {
+  display: flex;
+  flex-direction: column;      /* pill, title and subtext top-aligned; CTA below at the bottom */
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  background: var(--tile);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--tile-radius);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.deal-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.deal .tile-title { font-size: var(--deal-title); }
+
+.deal .tile-cta {
+  flex: 0 0 auto;
+  margin-top: auto;            /* same height in both tiles */
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+}
+
+/* Desktop: keep the deal subtext on one line beside the CTA */
+@media (min-width: 601px) {
+  .deal .tile-sub { font-size: 15px; }
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: var(--f10);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.badge--red { background: var(--red); }
+
+/* Pills with a shorter mobile wording: full text on desktop, short text on phones */
+.badge-short { display: none; }
+
+/* ── CREDIT CARDS ──────────────────────────── */
+.card-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--tile-pad-x);
+  background: var(--tile);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--tile-radius);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.card-art {
   display: block;
   width: 100%;
-  max-width: 500px;
+  height: auto;
+  aspect-ratio: 1.586 / 1;
+  border-radius: 12px;
+  object-fit: contain;
 }
 
-/* ── CREDIT CARD FLIP ANIMATION ───────────── */
-.cc-anim {
-  width: 60px;
-  height: 60px;
-  perspective: 180px;
+.card-name {
+  font-family: var(--serif);
+  font-size: var(--card-name);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Same-row card tiles are equal height; keep their CTAs on one line at the bottom */
+.card-tile .tile-cta { margin-top: auto; }
+
+.view-more {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-
-.cc-flip-inner {
-  width: 54px;
-  height: 36px;
-  position: relative;
-  transform-style: preserve-3d;
-  animation: cc-flip 4s ease-in-out infinite;
-}
-
-.cc-front,
-.cc-back {
-  position: absolute;
-  inset: 0;
-  border-radius: 5px;
-  backface-visibility: hidden;
-}
-
-/* Front: cream card with dark red chip */
-.cc-front {
-  background: var(--cream);
-  border: 1.5px solid rgba(246, 242, 231, 0.3);
-  padding: 5px 7px 4px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.cc-chip {
-  width: 11px;
-  height: 8px;
-  background: #761915;
-  border-radius: 2px;
-  border: 1px solid rgba(118, 25, 21, 0.4);
-}
-
-.cc-number-row {
-  display: flex;
-  gap: 3px;
-  align-items: center;
-}
-
-.cc-number-row span {
-  display: block;
-  width: 6px;
-  height: 2px;
-  background: rgba(118, 25, 21, 0.45);
-  border-radius: 1px;
-}
-
-/* Back: dark red with magnetic stripe */
-.cc-back {
-  background: #761915;
-  border: 1.5px solid rgba(246, 242, 231, 0.15);
-  transform: rotateY(180deg);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-top: 6px;
-}
-
-.cc-magstripe {
-  width: 100%;
-  height: 9px;
-  background: #1a0000;
-}
-
-.cc-sig {
-  width: 65%;
-  height: 5px;
-  background: rgba(246, 242, 231, 0.25);
-  border-radius: 1px;
-  margin-left: 7px;
-}
-
-@keyframes cc-flip {
-  0%   { transform: rotateY(0deg); }
-  35%  { transform: rotateY(0deg); }
-  50%  { transform: rotateY(180deg); }
-  85%  { transform: rotateY(180deg); }
-  100% { transform: rotateY(360deg); }
-}
-
-/* ── LINK GROUP ────────────────────────────── */
-.link-group {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.group-heading {
-  font-family: var(--font);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 8px;
+  padding: 14px 20px;
+  border: 1.5px solid var(--cream);
+  border-radius: 999px;
   color: var(--cream);
-  text-align: center;
-  width: 100%;
-  margin-bottom: 4px;
-}
-
-/* ── LINK BUTTONS ──────────────────────────── */
-.link-btn {
-  display: block;
-  width: 100%;
-  max-width: 500px;
-  padding: 16px 24px;
-  border-radius: 50px;
-  font-family: var(--font);
-  font-size: 0.9rem;
+  font-size: var(--f13);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.12em;
   text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-  transition: filter 0.18s, transform 0.15s, box-shadow 0.18s;
+  /* colours fade like the jump chips (0.2s); lift and press keep the tiles' 0.15s */
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+              transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.link-btn--filled {
-  background: var(--btn-filled-bg);
-  color: var(--white);
-  border: 2px solid var(--btn-filled-bg);
-  box-shadow: 0 4px 20px rgba(118, 25, 21, 0.35);
+/* Cream fill while pressed (phones) and on keyboard focus; never on plain :focus,
+   so it goes back to the outline after a click */
+.view-more:active,
+.view-more:focus-visible {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--red);
 }
 
-.link-btn--filled:hover {
-  filter: brightness(1.15);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(118, 25, 21, 0.5);
-}
-
-.link-btn--outline {
-  background: transparent;
-  color: var(--cream);
-  border: 2px solid var(--btn-outline-border);
-}
-
-.link-btn--outline:hover {
-  filter: brightness(1.2);
-  transform: translateY(-2px);
-  background: rgba(118, 25, 21, 0.12);
-}
-
-/* ── CREDIT CARDS & TOOLS LIST ─────────────── */
-.cc-list {
+/* ── POINTS & MILES (list panel) ───────────── */
+.list-panel {
+  background: var(--tile);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--tile-radius);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 500px;
-  margin: 0 auto;
-  width: 100%;
 }
 
-.cc-card {
-  position: relative;
+.list-row {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: linear-gradient(to right, #ffffff 0%, #F7F2E7 100%);
-  border-radius: 50px;
-  padding: 14px 28px 14px 72px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
   text-decoration: none;
-  width: 100%;
-  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
-  transform: none !important;
-  animation: none !important;
-  transition: filter 0.2s ease, transform 0.2s ease !important;
+  color: var(--ink);
+  border-bottom: 1px solid var(--tile-rule);
 }
 
-.cc-card:hover {
-  filter: brightness(1.1);
-  transform: translateY(-2px) !important;
+.list-row:last-child { border-bottom: 0; }
+
+.list-row:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
 }
 
-.cc-icon {
-  position: absolute;
-  left: -15px;
-  top: 50%;
-  transform: translateY(-50%);
-  flex-shrink: 0;
-  width: 70px;
-  height: 70px;
-  border: 3px solid rgba(255, 255, 255, 0.85);
-  border-radius: 50%;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(3px 3px 4px rgba(0, 0, 0, 0.4));
-}
-
-.cc-card-info {
+.row-text {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  min-width: 0;
+  gap: 2px;
 }
 
-.cc-card-name {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.125rem;
+.row-arrow { flex: 0 0 auto; }
+
+/* From TCJ eyebrow label: mobile only (desktop keeps "Jetsetter Free" etc. in the title) */
+.tile-eyebrow { display: none; }
+
+/* ── FREE GUIDES ───────────────────────────── */
+.guide {
+  display: flex;
+  flex-direction: column;
+  background: var(--tile);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--tile-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.guide-banner {
+  height: 120px;
+  background-color: #000000;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+}
+
+/* Photo backgrounds with a dark overlay so the cream title stays readable */
+.guide-banner--tokyo {
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.75) 100%),
+    url('TCJ%20Website%20Assets/icons/Tokyo%20banner.jpg');
+  background-size: cover, cover;
+  background-position: center, center 60%;
+}
+
+.guide-banner--pet {
+  background-color: var(--red);
+  background-image:
+    linear-gradient(180deg, rgba(40, 6, 4, 0.35) 0%, rgba(40, 6, 4, 0.8) 100%),
+    url('graeme-and-pluto.png');
+  /* the photo is a circle crop on white: zoom in so only the photo shows */
+  background-size: cover, 135% auto;
+  background-position: center, center 58%;
+}
+
+.guide-banner-title {
+  font-family: var(--serif);
+  font-size: var(--f24);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.1;
+}
+
+.guide-body {
+  flex: 1;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ── FROM TCJ ──────────────────────────────── */
+.handbook {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  background: var(--tile);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--tile-radius);
+  color: var(--ink);
+  text-decoration: none;   /* it is a link now: keep the tile's own colours, no underline */
+}
+
+/* Real cover image (same file as points-handbook.html) */
+.handbook-cover {
+  flex: 0 0 180px;
+  width: 180px;
+  height: auto;   /* transparent PNG: no box or halo on the cream tile */
+  display: block;
+}
+
+/* Text column capped so the block has no empty right side; the whole block is centred */
+.handbook-body {
+  flex: 0 1 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.handbook-kicker {
+  font-size: var(--f11);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.handbook-title {
+  font-family: var(--serif);
+  font-size: var(--handbook-title);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.handbook-desc {
+  font-size: var(--handbook-desc);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.handbook-buy {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.handbook-btn {
+  display: inline-block;
+  background: var(--red);
+  color: var(--cream);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: var(--f13);
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.handbook-price {
+  font-family: var(--serif);
+  font-size: var(--handbook-price);
   font-weight: 700;
-  color: #333333;
-  line-height: 1.2;
+  color: var(--ink);
 }
 
-.cc-apply {
-  font-family: var(--font);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #999999;
-  line-height: 1;
+/* Row tiles (From TCJ and Shop) */
+.row-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  background: var(--tile);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--tile-radius);
+  text-decoration: none;
+  color: var(--ink);
 }
 
-.cc-apply-note {
-  font-size: 0.75em;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: #F0B429;
+/* From TCJ tiles: the linked page's hero photo fades in behind the content on hover, keyboard focus
+   and tap. --hover-img is set on each tile in links.html. Two layers under the content:
+   ::before is the photo at 30%, ::after is a cream veil over the icon and text side. */
+.row-tile--img {
+  position: relative;
+  isolation: isolate;   /* keeps the z-index: -1 layers above the tile's cream background */
+  overflow: hidden;     /* clips the layers to the rounded corners */
 }
 
-/* ── HELPFUL BOOKING LINKS ─────────────────── */
+.row-tile--img::before,
+.row-tile--img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.row-tile--img::before {
+  background: var(--hover-img) center / cover no-repeat;
+}
+
+.row-tile--img::after {
+  background: linear-gradient(90deg,
+    rgba(255, 252, 245, var(--veil-0, 0.85)) 0%,
+    rgba(255, 252, 245, var(--veil-45, 0.5)) 45%,
+    rgba(255, 252, 245, 0) 85%);
+}
+
+@media (hover: hover) {
+  .row-tile--img:hover::before { opacity: 0.5; }
+  .row-tile--img:hover::after  { opacity: 1; }
+}
+
+.row-tile--img:focus-visible::before,
+.row-tile--img:active::before { opacity: 0.5; }
+
+.row-tile--img:focus-visible::after,
+.row-tile--img:active::after { opacity: 1; }
+
+/* ── HELPFUL BOOKING LINKS + SOCIAL ICONS ──── */
 .booking-links-section {
-  background: #0d0000;
-  padding: 56px 0;
+  background: #000000;
+  border-top: 1px solid var(--red);
+  padding: 52px 20px 44px;
+  text-align: center;
+}
+
+.booking-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
 }
 
 .booking-links-heading {
+  font-family: var(--serif);
+  font-size: var(--f30);
+  font-weight: 700;
   color: var(--cream);
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  font-weight: 800;
-  text-align: center;
-  letter-spacing: -0.01em;
-  margin-bottom: 12px;
 }
 
 .booking-links-subtext {
-  color: var(--cream);
-  text-align: center;
-  font-size: 1rem;
-  opacity: 0.85;
-  margin-bottom: 24px;
+  font-size: var(--f15);
+  line-height: 1.5;
+  color: var(--soft);
 }
 
 .booking-links-divider {
-  border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-  margin: 0 0 32px;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #3A302C;
 }
 
+/* Equal-width buttons */
 .booking-links-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 150px);
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 28px;
+  gap: 10px;
 }
 
 .booking-link-btn {
-  background: #F6F2E7;
-  color: #761915;
-  padding: 12px 20px;
-  font-size: 0.9rem;
-  font-weight: 700;
+  background: var(--cream);
+  color: var(--red);
+  padding: 13px 18px;
   border-radius: 4px;
-  text-decoration: none;
-  display: inline-block;
+  font-size: var(--f14);
+  font-weight: 700;
   text-align: center;
-  transition: background 0.2s, transform 0.15s;
-}
-
-.booking-link-btn:hover {
-  background: #ffffff;
-  transform: translateY(-1px);
+  text-decoration: none;
 }
 
 .booking-links-disclaimer {
-  color: var(--cream);
-  text-align: center;
-  font-size: 0.78rem;
-  opacity: 0.65;
-  margin: 0;
+  font-size: var(--f12);
+  color: #B8AB98;
 }
 
-@media (max-width: 768px) {
-  .booking-links-section {
-    padding: 40px 0;
-  }
-  .booking-links-row {
-    gap: 10px;
-  }
+.social-icons {
+  display: grid;
+  grid-template-columns: repeat(6, 56px);
+  justify-content: center;
+  gap: 16px;
+  margin-top: 22px;
 }
+
+.social-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid #C9A29E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.social-icon--instagram:hover     { background: #E1306C; }
+.social-icon--youtube:hover       { background: #FF0000; }
+.social-icon--tiktok:hover        { background: #69C9D0; }
+.social-icon--facebook:hover      { background: #1877F2; }
+.social-icon--spotify:hover       { background: #1DB954; }
+.social-icon--applepodcasts:hover { background: #9933CC; }
 
 /* ── FOOTER ────────────────────────────────── */
 footer {
-  background: #0a0000;
-  border-top: 1px solid var(--border);
-  padding: 40px 0 32px;
+  background: #000000;
+  border-top: 1px solid #3A100D;
+  padding: 28px 20px;
 }
 
 .footer-inner {
+  max-width: 760px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
   text-align: center;
 }
 
@@ -821,110 +769,158 @@ footer {
   height: 36px;
   width: auto;
   opacity: 0.85;
+  display: block;
 }
 
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 20px;
+  gap: 8px 20px;
 }
 
 .footer-nav a {
-  color: var(--cream-muted);
+  font-size: var(--f13);
+  color: #B8AB98;
   text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  transition: color 0.15s;
+  transition: color 0.15s ease;
 }
 
 .footer-nav a:hover { color: var(--cream); }
 
 .footer-copy {
-  font-size: 0.75rem;
-  color: #5a3a3a;
-  letter-spacing: 0.02em;
+  font-size: var(--f12);
+  color: #8F8476;
 }
 
-/* ── MOBILE ────────────────────────────────── */
-@media (max-width: 768px) {
-  .embed-block {
-    margin-top: 12px !important;
+/* ── MOBILE (up to 600px) ──────────────────── */
+@media (max-width: 600px) {
+  :root {
+    --f8: 9px;  --f9: 11px; --f10: 11px; --f11: 13px; --f12: 13px;
+    --f13: 15px; --f14: 15px; --f15: 16px; --f17: 19px; --f18: 20px;
+    --f24: 26px; --f26: 24px; --f30: 32px;
+
+    --tile-pad-x: 12px;
+    --tile-pad-y: 12px;
+    --tile-gap: 10px;
+
+    /* Mobile: 1-2px above the previous sizes */
+    --tile-title: 20px;     /* was 19px */
+    --tile-sub: 16px;       /* was 15px */
+    --tile-cta: 13px;       /* was 12px */
+    --tile-icon: 46px;      /* was 44px */
+    --card-name: 17px;      /* was 16px */
+    --deal-title: 20px;     /* was 18px */
+    --handbook-title: 28px; /* was 26px */
+    --handbook-desc: 16px;  /* was 15px */
+    --handbook-price: 22px; /* was 20px */
   }
 
-  .link-group {
-    margin-top: 16px;
-    gap: 6px;
-  }
-}
-
-@media (max-width: 480px) {
-  .social-bar { padding: 32px 20px 40px; }
-
-  .links-section { padding: 24px 20px 64px; }
-
-  .link-btn {
-    font-size: 0.82rem;
-    padding: 15px 20px;
+  /* Chips: three per row */
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    white-space: normal;
+    overflow: visible;
   }
 
-  .cc-card {
-    padding: 14px 20px 14px 68px;
+  .chip {
+    text-align: center;
+    padding: 10px 4px;
+    font-size: 13px;
+  }
+
+  /* Deal tiles: everything stacked, CTA at the bottom */
+  .deal {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
     gap: 10px;
   }
 
-  .cc-card-name {
-    font-size: 1rem;
+  /* Pill, title and CTA only on phones */
+  .deal .tile-sub { display: none; }
+
+  /* BMO pill: "RECORD OFFER" on phones (the full wording wraps to 3 lines at 390px) */
+  .badge-full { display: none; }
+  .badge-short { display: inline; }
+
+  /* Buy Aeroplan Points: the red subtext takes the CTA's place at the bottom */
+  .deal--sub-cta .tile-cta { display: none; }
+  .deal--sub-cta .deal-text { flex: 1; }
+  .deal--sub-cta .tile-sub {
+    display: block;
+    margin-top: auto;
+    /* same size, weight and arrow as the other CTA; red; uppercase.
+       Letter-spacing 0 (APPLY NOW has 0.04em) so "UP TO 100% BONUS →" fits on one line at 390px */
+    font-size: var(--tile-cta);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .deal--sub-cta .tile-sub::after { content: " →"; }
+
+  .deal .tile-cta { margin-top: auto; }
+
+  .grid .tile-cta {
+    letter-spacing: 0.04em;
+    white-space: nowrap;
   }
 
-  .cc-apply {
-    font-size: 0.75rem;
+  .grid .guide-banner-title { font-size: 20px; }
+
+  /* Long official card names: wrap between words only, never mid-word */
+  .card-name { overflow-wrap: normal; hyphens: manual; }
+
+  /* Points Handbook: cover on top, then the text, centred */
+  .handbook {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
   }
+
+  .handbook-cover { flex-basis: auto; width: 170px; }
+  .handbook-body { flex-basis: auto; align-items: center; }
+  .handbook-buy { justify-content: center; }
+
+  /* From TCJ tiles: icon above the text, centred */
+  .grid--tcj .row-tile {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 10px var(--tile-pad-x);   /* was var(--tile-pad-y), 12px */
+  }
+
+  .grid--tcj .row-text { align-items: center; }
+
+  /* Same structure on all four: eyebrow, one-line title, subtext */
+  .grid--tcj .tile-eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .grid--tcj .tile-title-prefix { display: none; }
+  .grid--tcj .tile-title { white-space: nowrap; }
+
+  .row-tile--img::after {
+    background: radial-gradient(ellipse at center,
+      rgba(255, 252, 245, var(--veil-m0, 0.75)) 0%,
+      rgba(255, 252, 245, var(--veil-m60, 0.4)) 60%,
+      rgba(255, 252, 245, var(--veil-m100, 0.1)) 100%);
+  }
+
+  .view-more { padding: 14px 20px; }
+
+  .booking-link-btn { padding: 16px 10px; }
 }
 
-/* ── Mobile OFFERINGS sub-dropdown ──────────── */
-.mobile-offerings-btn {
-  display: block;
-  width: 100%;
-  padding: 11px 20px;
-  background: none;
-  border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--cream);
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, padding-left 0.15s;
-}
-.mobile-offerings-btn:hover {
-  background: rgba(139, 0, 0, 0.35);
-  color: var(--white);
-  padding-left: 26px;
-}
-.mobile-offerings-arrow {
-  display: inline-block;
-  float: right;
-  transition: transform 0.3s ease;
-}
-.mobile-offerings-btn[aria-expanded="true"] .mobile-offerings-arrow {
-  transform: rotate(90deg);
-}
-.mobile-offerings-sub {
-  list-style: none;
-  padding: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-  background: rgba(0, 0, 0, 0.15);
-}
-.mobile-offerings-sub.is-open {
-  max-height: 300px;
-}
-.mobile-offerings-sub li a {
-  padding-left: 32px;
+@media (max-width: 520px) {
+  .booking-links-row { grid-template-columns: repeat(2, 160px); }
+  .social-icons { grid-template-columns: repeat(3, 56px); }
 }
