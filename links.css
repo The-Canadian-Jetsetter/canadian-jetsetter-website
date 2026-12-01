@@ -924,3 +924,9 @@ footer {
   .booking-links-row { grid-template-columns: repeat(2, 160px); }
   .social-icons { grid-template-columns: repeat(3, 56px); }
 }
+
+/* Buy Aeroplan Points bottom line: "UP TO 100% BONUS →" needs 143.4px, which only fits from 389px wide;
+   narrower phones show "100% BONUS →" */
+@media (max-width: 388px) {
+  .deal--sub-cta .tile-sub-prefix { display: none; }
+}
