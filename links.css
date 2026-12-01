@@ -130,6 +130,14 @@ a:focus-visible {
 
 .chips::-webkit-scrollbar { display: none; }
 
+/* Above 600px: centre the chip row (equal space left and right). Auto margins
+   rather than justify-content: center, so a row too wide to fit still starts at
+   the left edge and scrolls instead of clipping its first chip. */
+@media (min-width: 601px) {
+  .chip:first-child { margin-left: auto; }
+  .chip:last-child { margin-right: auto; }
+}
+
 .chip {
   flex: 0 0 auto;
   padding: 10px 16px;
