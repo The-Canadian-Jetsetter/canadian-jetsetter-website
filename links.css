@@ -54,8 +54,8 @@ html { scroll-behavior: smooth; }
 }
 
 /* Jump-chip targets: leave room above the section title after a jump.
-   This page has no sticky navbar (links.html has no site header), so the height is 0;
-   if a sticky bar is ever added, set --sticky-nav-height to its height. */
+   The sticky site header's height is already reserved by site-header.css
+   (html { scroll-padding-top }), so --sticky-nav-height stays 0 here. */
 :root { --sticky-nav-height: 0px; }
 
 #cards, #deals, #points, #guides, #tcj, #shop {
