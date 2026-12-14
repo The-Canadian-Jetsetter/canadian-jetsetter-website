@@ -859,12 +859,12 @@ footer {
   .deal--sub-cta .tile-sub {
     display: block;
     margin-top: auto;
-    /* same size, weight and arrow as the other CTA; red; uppercase.
-       Letter-spacing 0 (APPLY NOW has 0.04em) so "UP TO 100% BONUS →" fits on one line at 390px */
+    /* same size, weight and arrow as the other CTA; red; case as written (matches desktop).
+       Letter-spacing 0 (APPLY NOW has 0.04em) so the text fits on one line at 390px */
     font-size: var(--tile-cta);
     font-weight: 600;
     letter-spacing: 0;
-    text-transform: uppercase;
+    text-transform: none;
     white-space: nowrap;
   }
   .deal--sub-cta .tile-sub::after { content: " →"; }
