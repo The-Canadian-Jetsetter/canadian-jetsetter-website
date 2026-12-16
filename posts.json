@@ -1,5 +1,18 @@
 [
     {
+        "slug": "newsletter-december-16-2026",
+        "title": "✈️🇨🇦 Flights from $245 + Up to 20% Off 4 Canadian Airlines",
+        "date": "2026-12-16",
+        "excerpt": "This week's fares from $245, plus up to 20% off base-fare sales from Air Canada, WestJet, Porter, and Air Transat.",
+        "featured_image": "blog-images/newsletter-december-16-2026-header.jpg",
+        "categories": [
+            "Newsletter"
+        ],
+        "tags": [
+            "Newsletter"
+        ]
+    },
+    {
         "slug": "newsletter-december-14-2026",
         "title": "✈️🇨🇦 Flights from $280 + Lock In the Marriott Amex Before Dec 31",
         "date": "2026-12-14",
