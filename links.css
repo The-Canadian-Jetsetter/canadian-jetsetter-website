@@ -507,14 +507,27 @@ a:focus-visible {
   background-position: center, center 60%;
 }
 
-.guide-banner--pet {
-  background-color: var(--red);
+/* Second guides slot: same banner treatment as Tokyo, different photo */
+.guide-banner--next {
   background-image:
-    linear-gradient(180deg, rgba(40, 6, 4, 0.35) 0%, rgba(40, 6, 4, 0.8) 100%),
-    url('graeme-and-pluto.png');
-  /* the photo is a circle crop on white: zoom in so only the photo shows */
-  background-size: cover, 135% auto;
-  background-position: center, center 58%;
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.75) 100%),
+    url('TCJ%20Website%20Assets/icons/Iceland%20banner.jpg');
+  background-size: cover, cover;
+  background-position: center, center 60%;
+}
+
+/* "More coming soon!" placeholder: a <div>, not a link. It reuses .guide for the
+   card look and hover lift; these rules keep the arrow cursor and skip the tap press. */
+.guide.guide-card--coming-soon { cursor: default; }
+.guide.guide-card--coming-soon:active {
+  transform: none;
+  background: var(--tile);
+}
+@media (hover: hover) {
+  .guide.guide-card--coming-soon:active {
+    transform: translateY(-2px);
+    background: var(--tile-hover);
+  }
 }
 
 .guide-banner-title {
