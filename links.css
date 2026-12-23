@@ -508,6 +508,15 @@ a:focus-visible {
   background-blend-mode: normal, luminosity;
 }
 
+.guide-banner--amex {
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.75) 100%),
+    url('blog-images/Credit-cards.jpg');
+  background-size: cover, cover;
+  background-position: center, center 60%;
+  background-blend-mode: normal, luminosity;
+}
+
 /* Second guides slot: same banner treatment as Seoul, different photo */
 .guide-banner--next {
   background-image:
@@ -891,6 +900,7 @@ footer {
   }
 
   .grid .guide-banner-title { font-size: 20px; }
+  .grid .guide-banner--amex { gap: 6px; }
 
   /* Long official card names: wrap between words only, never mid-word */
   .card-name { overflow-wrap: normal; hyphens: manual; }
@@ -951,4 +961,9 @@ footer {
    narrower phones show "100% BONUS →" */
 @media (max-width: 388px) {
   .deal--sub-cta .tile-sub-prefix { display: none; }
+}
+
+/* Amex guide: slightly smaller banner title on narrow phones so it clears the icon */
+@media (max-width: 389px) {
+  .grid .guide-banner--amex .guide-banner-title { font-size: 17px; }
 }
